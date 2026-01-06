@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | DiamondReels</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #4B0082;
+            --deep-violet: #2e0052;
+            --neon-violet: #9b30ff;
+            --gold: #d4af37;
+            --gold-shine: #f7e98e;
+            --diamond-blue: #b9f2ff;
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(30, 0, 50, 0.6);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background: radial-gradient(circle at top center, #1a0033 0%, var(--bg-dark) 100%);
+            color: #fff;
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #b8860b, var(--gold), #b8860b);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+        }
+
+        .ticker {
+            display: flex;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            margin-right: 50px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .ticker-item b {
+            color: var(--gold);
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* START NEW HEADER CSS */
+        .desktop-nav {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: block !important;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .mobile-nav-overlay {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 5, 20, 0.98);
+            border-bottom: 2px solid var(--gold);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.3s ease-out;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+
+        .mobile-nav-overlay.active {
+            display: block !important;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+
+            .desktop-nav {
+                display: block;
+            }
+
+            .mobile-nav-overlay {
+                display: none !important;
+            }
+        }
+
+        /* END NEW HEADER CSS */
+
+        /* Page Specific */
+        details {
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        details:hover {
+            border-left: 3px solid var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        details[open] {
+            border-left: 3px solid var(--gold);
+            background: rgba(75, 0, 130, 0.3);
+        }
+
+        summary {
+            font-weight: bold;
+            color: var(--gold);
+            outline: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.2rem;
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        details[open] summary {
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        /* Global Toast & Modal */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 5px;
+            animation: slideIn 0.3s;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10002;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 2px solid var(--gold);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(75, 0, 130, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Live Winners Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="winners-ticker"></div>
+    </div>
+
+    <!-- Header -->
+    <header
+        style="background: rgba(0,0,0,0.95); padding: 15px 20px; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100;">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; position: relative;">
+
+            <div class="logo">
+                <a href="../index.html"><img src="../assets/images/logo.png" alt="DiamondReels"
+                        style="height: 50px; transition: transform 0.3s;"></a>
+            </div>
+
+            <nav class="desktop-nav">
+                <ul style="list-style: none; gap: 20px; display: flex; align-items: center;">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="top-casinos.html">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html">Slots</a></li>
+                    <li><a href="slot-builder.html">Slot Builder</a></li>
+                    <li><a href="promotions.html">Bonuses</a></li>
+                    <li><a href="vip-club.html">VIP Club</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div id="gem-display"
+                    style="display: none; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                </div>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+
+            <div class="mobile-nav-overlay" id="mobile-menu" style="display: none;">
+                <ul
+                    style="list-style: none; padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="../index.html" onclick="toggleMenu()">Home</a></li>
+                    <li><a href="top-casinos.html" onclick="toggleMenu()">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html" onclick="toggleMenu()">Slots</a></li>
+                    <li><a href="slot-builder.html" onclick="toggleMenu()">Slot Builder</a></li>
+                    <li><a href="promotions.html" onclick="toggleMenu()">Bonuses</a></li>
+                    <li><a href="vip-club.html" onclick="toggleMenu()">VIP Club</a></li>
+                    <li style="border-top: 1px solid #333; padding-top: 10px; margin-top: 10px;">
+                        <a href="about.html" style="font-size: 0.9rem; color: #aaa;" onclick="toggleMenu()">About Us</a>
+                    </li>
+                    <li>
+                        <a href="contact.html" style="font-size: 0.9rem; color: #aaa;"
+                            onclick="toggleMenu()">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 50px 20px;">
+        <h1 style="text-align: center; margin-bottom: 40px;">Frequently Asked Questions</h1>
+
+        <h2
+            style="color: silver; font-size: 1.2rem; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 5px;">
+            General</h2>
+        <details>
+            <summary>Is DiamondReels a real money casino?</summary>
+            <p>No, we are a comparison platform and social gaming site. We review real money casinos AND provide
+                free-to-play slot demos for entertainment purposes only. Our mission is to help players find the best casinos and bonuses, but we do not operate as a casino ourselves. When you click through to claim bonuses, you'll be redirected to our partner casinos where real money gaming takes place.</p>
+        </details>
+        <details>
+            <summary>How do I collect gems?</summary>
+            <p>You earn gems by visiting different pages, trying out our slot builder, and simply exploring the site to
+                find hidden triggers. Gems unlock VIP status levels. There are three types of gems: Diamonds (rarest), Rubies (uncommon), and Amethysts (common). Each page visit has a chance to reward you with a random gem. You can also earn gems by completing certain actions like using the slot builder or participating in special events.</p>
+        </details>
+        <details>
+            <summary>How often are casino reviews updated?</summary>
+            <p>Our team continuously monitors all featured casinos and updates reviews monthly, or immediately when significant changes occur (new licenses, bonus changes, withdrawal speed improvements, etc.). We test withdrawal times, customer support responsiveness, and game fairness on a regular basis to ensure our information remains accurate and up-to-date.</p>
+        </details>
+        <details>
+            <summary>Is DiamondReels free to use?</summary>
+            <p>Yes, absolutely! DiamondReels is completely free to use. There are no membership fees, hidden costs, or charges for accessing our reviews, bonus codes, or slot demos. We earn revenue through affiliate partnerships with casinos, which allows us to provide our services at no cost to you.</p>
+        </details>
+
+        <h2
+            style="color: silver; font-size: 1.2rem; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 5px; margin-top: 30px;">
+            Account & Bonuses</h2>
+        <details>
+            <summary>How do I claim a welcome bonus?</summary>
+            <p>Navigate to our Promotions page, find an offer you like, and click "Claim". This will redirect you to the
+                partner casino where you can register and deposit. Make sure to enter any bonus codes during registration or in the cashier section. Always read the terms and conditions, including wagering requirements, before claiming any bonus.</p>
+        </details>
+        <details>
+            <summary>Are the bonus codes valid for all players?</summary>
+            <p>Most codes are global, but some may be restricted by country. Please check the terms and conditions on
+                the specific casino's landing page. Additionally, some bonuses may have age restrictions, minimum deposit requirements, or may only be available to new players. We always try to clearly indicate any restrictions in our bonus descriptions.</p>
+        </details>
+        <details>
+            <summary>What happens if I forget my password?</summary>
+            <p>Since this is a demo site without real user accounts, there are no passwords to forget! Your gem progress
+                is saved locally on your device. However, when you register at our partner casinos, you'll create an account there. If you forget your casino account password, use the "Forgot Password" feature on that casino's website, or contact their customer support directly.</p>
+        </details>
+        <details>
+            <summary>What are wagering requirements?</summary>
+            <p>Wagering requirements (also called playthrough requirements) specify how many times you must bet your bonus amount before you can withdraw winnings. For example, a 35x wagering requirement on a €100 bonus means you must wager €3,500 before withdrawing. We always display wagering requirements clearly in our bonus descriptions to help you make informed decisions.</p>
+        </details>
+        <details>
+            <summary>Can I claim multiple welcome bonuses?</summary>
+            <p>Typically, welcome bonuses are only available once per player per casino. However, many casinos offer reload bonuses, weekly promotions, and loyalty rewards that you can claim regularly. Check our Promotions page for ongoing offers that you can claim multiple times.</p>
+        </details>
+
+        <h2
+            style="color: silver; font-size: 1.2rem; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 5px; margin-top: 30px;">
+            Safety & Privacy</h2>
+        <details>
+            <summary>Are the casino reviews unbiased?</summary>
+            <p>Yes, our team of experts tests each casino independently, focusing on withdrawal speed, fairness, games
+                selection, and customer support responsiveness. While we do have affiliate partnerships, our reviews are based on objective testing criteria. We test withdrawal times ourselves, verify licenses, check game RTPs, and evaluate customer support quality. Casinos that don't meet our standards are not featured, regardless of potential revenue.</p>
+        </details>
+        <details>
+            <summary>Is my data safe?</summary>
+            <p>We do not collect personal data on this site. Your browsing is private. When you visit a partner casino,
+                their privacy policy applies. We use industry-standard SSL encryption, and we never sell or share user data. Your gem collection data is stored locally on your device using browser localStorage, which means it never leaves your computer.</p>
+        </details>
+        <details>
+            <summary>What is responsible gambling?</summary>
+            <p>It means gambling for fun and entertainment only, staying within your limits, and not chasing losses.
+                Visit our Responsible Gambling page for more info. We encourage players to set deposit limits, take regular breaks, and never gamble more than they can afford to lose. If you feel you may have a gambling problem, we provide links to professional help organizations on our Responsible Gambling page.</p>
+        </details>
+        <details>
+            <summary>How do I know if a casino is licensed and safe?</summary>
+            <p>All casinos featured on DiamondReels are licensed by reputable authorities such as the UK Gambling Commission, Malta Gaming Authority, or Curacao eGaming. We verify licenses before featuring any casino and display licensing information in our reviews. Additionally, we only feature casinos that use SSL encryption, have positive player feedback, and maintain good standing with their licensing bodies.</p>
+        </details>
+        <details>
+            <summary>What should I do if I have a dispute with a casino?</summary>
+            <p>First, contact the casino's customer support directly. Most issues can be resolved quickly this way. If the casino doesn't resolve your issue satisfactorily, you can contact their licensing authority or use their dispute resolution service. We also recommend checking our casino reviews for information about each casino's complaint resolution process.</p>
+        </details>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 40px 20px; border-top: 1px solid #333; margin-top: 50px;">
+        <div class="container" style="text-align: center; color: #666;">
+            <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="responsible-gambling.html">Responsible Gambling</a>
+                <a href="faq.html">FAQ</a>
+                <a href="trust-security.html">Trust & Security</a>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <span style="border: 1px solid #666; padding: 5px 10px; border-radius: 5px; margin: 0 5px;">18+</span>
+                <span style="margin: 0 5px;">Play Responsibly</span>
+                <span style="margin: 0 5px;">Secure SSL</span>
+            </div>
+            <p>&copy; 2026 DiamondReels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Global Modals -->
+    <div id="global-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modal-title" style="margin-bottom: 15px; font-size: 1.5rem;">Title</h3>
+            <p id="modal-content" style="color: #ccc; margin-bottom: 20px;">Content</p>
+            <button class="btn-gold" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        /* --- GLOBAL UTILS --- */
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+        function showToast(message, type = 'info') { const container = document.getElementById('toast-container'); const toast = document.createElement('div'); toast.className = 'toast'; let icon = 'ℹ️'; if (type === 'success') icon = '✅'; if (type === 'win') icon = '💰'; toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`; container.appendChild(toast); setTimeout(() => { toast.style.animation = 'slideIn 0.3s reverse forwards'; setTimeout(() => toast.remove(), 300); }, 3000); }
+        function openModal(title, content) { document.getElementById('modal-title').innerText = title; document.getElementById('modal-content').innerText = content; document.getElementById('global-modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('global-modal').style.display = 'none'; }
+
+        /* --- TICKER LOGIC --- */
+        const winners = [{ name: 'Alex K.', amount: '$5,200', game: 'Starburst' }, { name: 'Sarah M.', amount: '$12,500', game: 'Mega Moolah' }, { name: 'Jonas D.', amount: '$850', game: 'Book of Dead' }, { name: 'Mike R.', amount: '$2,100', game: 'Gonzo\'s Quest' }, { name: 'Elena V.', amount: '$45,000', game: 'Divine Fortune' }, { name: 'Tom H.', amount: '$1,200', game: 'Reactoonz' }];
+        const tickerContainer = document.getElementById('winners-ticker');
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+
+        /* --- GEM SYSTEM --- */
+        document.addEventListener('DOMContentLoaded', () => { initGemSystem(); updateGemDisplay(); });
+        const GEM_TYPES = { DIAMOND: 'diamond', RUBY: 'ruby', AMETHYST: 'amethyst' };
+        function initGemSystem() { if (!localStorage.getItem('userGems')) { localStorage.setItem('userGems', JSON.stringify({ diamond: 0, ruby: 0, amethyst: 0 })); } if (Math.random() > 0.7) awardGem(); }
+        function awardGem() { let gems = JSON.parse(localStorage.getItem('userGems')); const types = Object.values(GEM_TYPES); const randomType = types[Math.floor(Math.random() * types.length)]; gems[randomType]++; localStorage.setItem('userGems', JSON.stringify(gems)); showToast(`You found a hidden ${randomType.toUpperCase()}!`, 'win'); updateGemDisplay(); }
+        function updateGemDisplay() { const gems = JSON.parse(localStorage.getItem('userGems')); const html = `<span title="Diamonds">💎 ${gems.diamond}</span> <span title="Rubies" style="margin-left:10px;">🔴 ${gems.ruby}</span> <span title="Amethysts" style="margin-left:10px;">🟣 ${gems.amethyst}</span>`; const display = document.getElementById('gem-display'); if (display) { display.innerHTML = html; display.style.display = 'block'; } }
+
+        /* CHATBOT */
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatWidget = document.createElement('div'); chatWidget.id = 'ai-chat-widget'; chatWidget.innerHTML = `<div id="chat-bubble" style="display:none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background: rgba(0,0,0,0.9); border: 2px solid var(--gold); border-radius: 10px; z-index: 9999; flex-direction: column;"><div style="background: var(--gold); color: #000; padding: 10px; font-weight: bold; display: flex; justify-content: space-between;"><span>🤖 Assistant</span><span style="cursor: pointer;" onclick="toggleChat()">✖</span></div><div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9rem;"></div><div style="padding: 10px; border-top: 1px solid #333;"><input type="text" id="chat-input" placeholder="Type here..." style="width: 100%; padding: 5px; border-radius: 5px; border: none;"></div></div><button onclick="toggleChat()" style="position: fixed; bottom: 20px; right: 20px; background: var(--gold); border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 10px var(--gold); z-index: 10000; display: flex; align-items: center; justify-content: center;">💬</button>`; document.body.appendChild(chatWidget);
+            const input = document.getElementById('chat-input'); input.addEventListener('keypress', (e) => { if (e.key === 'Enter' && input.value.trim()) { sendMessage(input.value.trim()); input.value = ''; } });
+        });
+        function toggleChat() { const bubble = document.getElementById('chat-bubble'); bubble.style.display = bubble.style.display === 'none' ? 'flex' : 'none'; }
+        function sendMessage(msg) {
+            if (!msg || msg.trim() === '') return;
+            const chatArea = document.getElementById('chat-messages');
+            const userDiv = document.createElement('div'); userDiv.style.textAlign = 'right'; userDiv.style.marginBottom = '5px'; userDiv.style.color = '#fff'; userDiv.innerText = msg; chatArea.appendChild(userDiv);
+            const lowerMsg = msg.toLowerCase();
+            let response = "Check the FAQ section above for answers! If you can't find what you need, contact our support team.";
+            if (lowerMsg.includes('bonus') || lowerMsg.includes('promo') || lowerMsg.includes('kod')) {
+                response = "To claim a bonus, go to Promotions page, find an offer, and click Claim. You'll be redirected to the casino. Always read the terms, especially wagering requirements!";
+            } else if (lowerMsg.includes('gem') || lowerMsg.includes('taş')) {
+                response = "Gems are collected by exploring pages. Visit different sections of the site - each visit has a chance to reward you. Use the Gem Lab to craft bonuses!";
+            } else if (lowerMsg.includes('account') || lowerMsg.includes('hesab') || lowerMsg.includes('password')) {
+                response = "This is a demo site - no accounts needed! Your gem progress is saved locally on your device. For casino accounts, use the casino's website.";
+            } else if (lowerMsg.includes('safe') || lowerMsg.includes('təhlükəsiz') || lowerMsg.includes('security')) {
+                response = "All featured casinos are licensed and use SSL encryption. We verify licenses and security measures before featuring any casino. Check Trust & Security page for details!";
+            } else if (lowerMsg.includes('withdrawal') || lowerMsg.includes('çekim')) {
+                response = "E-wallet withdrawals are fastest (under 5 minutes). Crypto is also very fast. Bank transfers take 1-5 days. Check individual casino reviews for specific times.";
+            } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi') || lowerMsg.includes('merhaba')) {
+                response = "Hello! Browse the FAQ above for common questions, or ask me anything!";
+            }
+            setTimeout(() => {
+                const aiDiv = document.createElement('div'); aiDiv.style.textAlign = 'left'; aiDiv.style.marginBottom = '5px'; aiDiv.style.color = 'var(--gold)';
+                aiDiv.innerText = response;
+                chatArea.appendChild(aiDiv); chatArea.scrollTop = chatArea.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>

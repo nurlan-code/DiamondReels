@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slots Gallery | DiamondReels</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #4B0082;
+            --deep-violet: #2e0052;
+            --neon-violet: #9b30ff;
+            --gold: #d4af37;
+            --gold-shine: #f7e98e;
+            --diamond-blue: #b9f2ff;
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(30, 0, 50, 0.6);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background: radial-gradient(circle at top center, #1a0033 0%, var(--bg-dark) 100%);
+            color: #fff;
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #b8860b, var(--gold), #b8860b);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+        }
+
+        .ticker {
+            display: flex;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            margin-right: 50px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .ticker-item b {
+            color: var(--gold);
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* START NEW HEADER CSS */
+        .desktop-nav {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: block !important;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .mobile-nav-overlay {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 5, 20, 0.98);
+            border-bottom: 2px solid var(--gold);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.3s ease-out;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+
+        .mobile-nav-overlay.active {
+            display: block !important;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+
+            .desktop-nav {
+                display: block;
+            }
+
+            .mobile-nav-overlay {
+                display: none !important;
+            }
+        }
+
+        /* END NEW HEADER CSS */
+
+        /* GAME MODAL */
+        .game-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .game-frame {
+            width: 90%;
+            max-width: 800px;
+            aspect-ratio: 16/9;
+            background: #000;
+            border: 2px solid var(--gold);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .close-game {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Page Specific */
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .slot-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .slot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--neon-violet);
+        }
+
+        .slot-img {
+            height: 150px;
+            background: #330033;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slot-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* Global Toast & Modal */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 5px;
+            animation: slideIn 0.3s;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10002;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 2px solid var(--gold);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(75, 0, 130, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Live Winners Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="winners-ticker"></div>
+    </div>
+
+    <!-- Header -->
+    <header
+        style="background: rgba(0,0,0,0.95); padding: 15px 20px; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100;">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; position: relative;">
+
+            <div class="logo">
+                <a href="../index.html"><img src="../assets/images/logo.png" alt="DiamondReels"
+                        style="height: 50px; transition: transform 0.3s;"></a>
+            </div>
+
+            <nav class="desktop-nav">
+                <ul style="list-style: none; gap: 20px; display: flex; align-items: center;">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="top-casinos.html">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html" class="gold-text">Slots</a></li>
+                    <li><a href="slot-builder.html">Slot Builder</a></li>
+                    <li><a href="promotions.html">Bonuses</a></li>
+                    <li><a href="vip-club.html">VIP Club</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div id="gem-display"
+                    style="display: none; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                </div>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+
+            <div class="mobile-nav-overlay" id="mobile-menu" style="display: none;">
+                <ul
+                    style="list-style: none; padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="../index.html" onclick="toggleMenu()">Home</a></li>
+                    <li><a href="top-casinos.html" onclick="toggleMenu()">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html" class="gold-text" onclick="toggleMenu()">Slots</a></li>
+                    <li><a href="slot-builder.html" onclick="toggleMenu()">Slot Builder</a></li>
+                    <li><a href="promotions.html" onclick="toggleMenu()">Bonuses</a></li>
+                    <li><a href="vip-club.html" onclick="toggleMenu()">VIP Club</a></li>
+                    <li style="border-top: 1px solid #333; padding-top: 10px; margin-top: 10px;">
+                        <a href="about.html" style="font-size: 0.9rem; color: #aaa;" onclick="toggleMenu()">About Us</a>
+                    </li>
+                    <li>
+                        <a href="contact.html" style="font-size: 0.9rem; color: #aaa;"
+                            onclick="toggleMenu()">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 50px 20px;">
+        <h1 style="text-align: center; margin-bottom: 20px;">Premium Slots Collection</h1>
+        <p style="text-align: center; color: #aaa; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+            Explore our curated selection of over 5,000 premium slot games from the world's leading providers. Whether you're looking for high-stakes action, classic fruit machines, or progressive jackpot opportunities, we have something for every player. All games are available in demo mode so you can try before you play for real money.
+        </p>
+
+        <!-- Filters -->
+        <div
+            style="text-align: center; gap: 10px; display: flex; justify-content: center; flex-wrap: wrap; margin-bottom: 30px;">
+            <button class="filter-btn active" onclick="filterSlots('all')">All Games</button>
+            <button class="filter-btn" onclick="filterSlots('high-volatility')">High Volatility</button>
+            <button class="filter-btn" onclick="filterSlots('classic')">Classic</button>
+            <button class="filter-btn" onclick="filterSlots('jackpot')">Jackpot</button>
+            <button class="filter-btn" onclick="filterSlots('new')">New Releases</button>
+            <button class="filter-btn" onclick="filterSlots('popular')">Most Popular</button>
+        </div>
+
+        <div class="slot-grid">
+            <div class="slot-card category-high-volatility">
+                <div class="slot-img" style="background-image: url('../assets/images/slot_thumb.png');"></div>
+                <div class="slot-info">
+                    <h4>Dragon's Gold</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">High Volatility • RTP: 96.2%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Max Win: 10,000x • Provider: NetEnt</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="openModal('Dragon\'s Gold', 'Starting Demo Mode...<br>Loading Assets...<br>Enjoy (Simulated)!')">Play
+                        Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-jackpot">
+                <div class="slot-img">💎</div>
+                <div class="slot-info">
+                    <h4>Diamond Heist</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">Mega Jackpot • RTP: 96.5%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Progressive Jackpot • Provider: Microgaming</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="openModal('Diamond Heist', 'Starting Demo Mode...<br>Loading Jackpot...<br>Enjoy (Simulated)!')">Play
+                        Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-classic">
+                <div class="slot-img">🍒</div>
+                <div class="slot-info">
+                    <h4>Retro 777</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">Classic • RTP: 97.0%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Low Volatility • Provider: Playtech</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="openModal('Retro 777', 'Starting Demo Mode...<br>Loading Reels...<br>Enjoy (Simulated)!')">Play
+                        Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-high-volatility">
+                <div class="slot-img">⚡</div>
+                <div class="slot-info">
+                    <h4>Zeus Power</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">High Volatility • RTP: 96.8%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Max Win: 8,500x • Provider: Pragmatic Play</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="playGame('Zeus Power')">Play Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-jackpot">
+                <div class="slot-img">🦁</div>
+                <div class="slot-info">
+                    <h4>Mega Jungle</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">Jackpot • RTP: 95.5%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Network Jackpot • Provider: NetEnt</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="playGame('Mega Jungle')">Play Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-classic">
+                <div class="slot-img">🔔</div>
+                <div class="slot-info">
+                    <h4>Golden Bell</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">Classic • RTP: 96.3%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Medium Volatility • Provider: IGT</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="playGame('Golden Bell')">Play Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-high-volatility">
+                <div class="slot-img">🔥</div>
+                <div class="slot-info">
+                    <h4>Fire Strike</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">High Volatility • RTP: 96.5%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Max Win: 5,000x • Provider: Pragmatic Play</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="playGame('Fire Strike')">Play Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-jackpot">
+                <div class="slot-img">🎰</div>
+                <div class="slot-info">
+                    <h4>Mega Fortune</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">Progressive Jackpot • RTP: 96.0%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Life-Changing Wins • Provider: NetEnt</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="playGame('Mega Fortune')">Play Demo</button>
+                </div>
+            </div>
+            <div class="slot-card category-classic">
+                <div class="slot-img">⭐</div>
+                <div class="slot-info">
+                    <h4>Starburst</h4>
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">Classic • RTP: 96.1%</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Low-Medium Volatility • Provider: NetEnt</p>
+                    <button class="btn-gold" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;"
+                        onclick="playGame('Starburst')">Play Demo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 40px 20px; border-top: 1px solid #333; margin-top: 50px;">
+        <div class="container" style="text-align: center; color: #666;">
+            <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="responsible-gambling.html">Responsible Gambling</a>
+                <a href="faq.html">FAQ</a>
+                <a href="trust-security.html">Trust & Security</a>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <span style="border: 1px solid #666; padding: 5px 10px; border-radius: 5px; margin: 0 5px;">18+</span>
+                <span style="margin: 0 5px;">Play Responsibly</span>
+                <span style="margin: 0 5px;">Secure SSL</span>
+            </div>
+            <p>&copy; 2026 DiamondReels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Global Modals -->
+    <div id="global-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modal-title" style="margin-bottom: 15px; font-size: 1.5rem;">Title</h3>
+            <p id="modal-content" style="color: #ccc; margin-bottom: 20px;">Content</p>
+            <button class="btn-gold" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        /* --- PAGE SPECIFIC JS --- */
+        function playGame(gameName) {
+            const modal = document.getElementById('game-modal');
+            const title = document.getElementById('game-title-display');
+            title.innerText = gameName + " Demo";
+            modal.style.display = 'flex';
+        }
+        function closeGame() {
+            document.getElementById('game-modal').style.display = 'none';
+        }
+
+        /* --- GLOBAL UTILS --- */
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+        function showToast(message, type = 'info') { const container = document.getElementById('toast-container'); const toast = document.createElement('div'); toast.className = 'toast'; let icon = 'ℹ️'; if (type === 'success') icon = '✅'; if (type === 'win') icon = '💰'; toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`; container.appendChild(toast); setTimeout(() => { toast.style.animation = 'slideIn 0.3s reverse forwards'; setTimeout(() => toast.remove(), 300); }, 3000); }
+        function openModal(title, content) { document.getElementById('modal-title').innerText = title; document.getElementById('modal-content').innerHTML = content; document.getElementById('global-modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('global-modal').style.display = 'none'; }
+
+        /* --- FILTERS --- */
+        function filterSlots(category) {
+            const cards = document.querySelectorAll('.slot-card');
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            cards.forEach(card => {
+                if (category === 'all') card.style.display = 'block';
+                else {
+                    if (card.classList.contains('category-' + category)) card.style.display = 'block';
+                    else card.style.display = 'none';
+                }
+            });
+        }
+
+        /* --- TICKER LOGIC --- */
+        const winners = [{ name: 'Alex K.', amount: '$5,200', game: 'Starburst' }, { name: 'Sarah M.', amount: '$12,500', game: 'Mega Moolah' }, { name: 'Jonas D.', amount: '$850', game: 'Book of Dead' }, { name: 'Mike R.', amount: '$2,100', game: 'Gonzo\'s Quest' }, { name: 'Elena V.', amount: '$45,000', game: 'Divine Fortune' }, { name: 'Tom H.', amount: '$1,200', game: 'Reactoonz' }];
+        const tickerContainer = document.getElementById('winners-ticker');
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+
+        /* --- GEM SYSTEM --- */
+        document.addEventListener('DOMContentLoaded', () => { initGemSystem(); updateGemDisplay(); });
+        const GEM_TYPES = { DIAMOND: 'diamond', RUBY: 'ruby', AMETHYST: 'amethyst' };
+        function initGemSystem() { if (!localStorage.getItem('userGems')) { localStorage.setItem('userGems', JSON.stringify({ diamond: 0, ruby: 0, amethyst: 0 })); } if (Math.random() > 0.7) awardGem(); }
+        function awardGem() { let gems = JSON.parse(localStorage.getItem('userGems')); const types = Object.values(GEM_TYPES); const randomType = types[Math.floor(Math.random() * types.length)]; gems[randomType]++; localStorage.setItem('userGems', JSON.stringify(gems)); showToast(`You found a hidden ${randomType.toUpperCase()}!`, 'win'); updateGemDisplay(); }
+        function updateGemDisplay() { const gems = JSON.parse(localStorage.getItem('userGems')); const html = `<span title="Diamonds">💎 ${gems.diamond}</span> <span title="Rubies" style="margin-left:10px;">🔴 ${gems.ruby}</span> <span title="Amethysts" style="margin-left:10px;">🟣 ${gems.amethyst}</span>`; const display = document.getElementById('gem-display'); if (display) { display.innerHTML = html; display.style.display = 'block'; } }
+
+        /* CHATBOT */
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatWidget = document.createElement('div'); chatWidget.id = 'ai-chat-widget'; chatWidget.innerHTML = `<div id="chat-bubble" style="display:none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background: rgba(0,0,0,0.9); border: 2px solid var(--gold); border-radius: 10px; z-index: 9999; flex-direction: column;"><div style="background: var(--gold); color: #000; padding: 10px; font-weight: bold; display: flex; justify-content: space-between;"><span>🤖 Assistant</span><span style="cursor: pointer;" onclick="toggleChat()">✖</span></div><div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9rem;"></div><div style="padding: 10px; border-top: 1px solid #333;"><input type="text" id="chat-input" placeholder="Type here..." style="width: 100%; padding: 5px; border-radius: 5px; border: none;"></div></div><button onclick="toggleChat()" style="position: fixed; bottom: 20px; right: 20px; background: var(--gold); border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 10px var(--gold); z-index: 10000; display: flex; align-items: center; justify-content: center;">💬</button>`; document.body.appendChild(chatWidget);
+            const input = document.getElementById('chat-input'); input.addEventListener('keypress', (e) => { if (e.key === 'Enter' && input.value.trim()) { sendMessage(input.value.trim()); input.value = ''; } });
+        });
+        function toggleChat() { const bubble = document.getElementById('chat-bubble'); bubble.style.display = bubble.style.display === 'none' ? 'flex' : 'none'; }
+        function sendMessage(msg) {
+            if (!msg || msg.trim() === '') return;
+            const chatArea = document.getElementById('chat-messages');
+            const userDiv = document.createElement('div'); userDiv.style.textAlign = 'right'; userDiv.style.marginBottom = '5px'; userDiv.style.color = '#fff'; userDiv.innerText = msg; chatArea.appendChild(userDiv);
+            const lowerMsg = msg.toLowerCase();
+            let response = "Ask me about any slot game! I can tell you about RTP, volatility, max wins, and more!";
+            if (lowerMsg.includes('sweet bonanza') || lowerMsg.includes('bonanza')) {
+                response = "Sweet Bonanza by Pragmatic Play: RTP 96.5%, High Volatility, Max Win 21,100x! Features tumbling reels and free spins with multipliers up to 100x!";
+            } else if (lowerMsg.includes('gates') || lowerMsg.includes('olympus') || lowerMsg.includes('zeus')) {
+                response = "Gates of Olympus: RTP 96.5%, Max Win 5000x! Zeus Power feature with multipliers. Very popular high volatility slot from Pragmatic Play!";
+            } else if (lowerMsg.includes('starburst')) {
+                response = "Starburst by NetEnt: Classic favorite! RTP 96.1%, Low-Medium Volatility. Perfect for beginners with expanding wilds and re-spins!";
+            } else if (lowerMsg.includes('rtp') || lowerMsg.includes('return')) {
+                response = "RTP (Return to Player) shows how much a slot pays back over time. Higher RTP (96%+) is better for players. Check each game's RTP in the gallery!";
+            } else if (lowerMsg.includes('volatility') || lowerMsg.includes('risk')) {
+                response = "Volatility: Low = frequent small wins, High = rare big wins. Choose based on your style - low for steady play, high for big jackpot chances!";
+            } else if (lowerMsg.includes('jackpot') || lowerMsg.includes('cəkpot')) {
+                response = "Progressive jackpot slots like Mega Fortune and Diamond Heist offer life-changing wins! Jackpots grow with every bet until someone wins!";
+            } else if (lowerMsg.includes('demo') || lowerMsg.includes('pulsuz') || lowerMsg.includes('free')) {
+                response = "All games here are in demo mode - play for free! No registration needed. Try different games to find your favorites before playing for real money!";
+            } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi') || lowerMsg.includes('merhaba')) {
+                response = "Hello! Browse our 5,000+ slot collection! Ask me about any game's features, RTP, or volatility!";
+            }
+            setTimeout(() => {
+                const aiDiv = document.createElement('div'); aiDiv.style.textAlign = 'left'; aiDiv.style.marginBottom = '5px'; aiDiv.style.color = 'var(--gold)';
+                aiDiv.innerText = response;
+                chatArea.appendChild(aiDiv); chatArea.scrollTop = chatArea.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>

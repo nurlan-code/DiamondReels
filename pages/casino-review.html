@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoyalSpin Review | DiamondReels</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #4B0082;
+            --deep-violet: #2e0052;
+            --neon-violet: #9b30ff;
+            --gold: #d4af37;
+            --gold-shine: #f7e98e;
+            --diamond-blue: #b9f2ff;
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(30, 0, 50, 0.6);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background: radial-gradient(circle at top center, #1a0033 0%, var(--bg-dark) 100%);
+            color: #fff;
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #b8860b, var(--gold), #b8860b);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+        }
+
+        .ticker {
+            display: flex;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            margin-right: 50px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .ticker-item b {
+            color: var(--gold);
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* START NEW HEADER CSS */
+        .desktop-nav {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: block !important;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .mobile-nav-overlay {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 5, 20, 0.98);
+            border-bottom: 2px solid var(--gold);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.3s ease-out;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+
+        .mobile-nav-overlay.active {
+            display: block !important;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+
+            .desktop-nav {
+                display: block;
+            }
+
+            .mobile-nav-overlay {
+                display: none !important;
+            }
+        }
+
+        /* END NEW HEADER CSS */
+
+        /* Page Specific */
+        .review-header {
+            background: linear-gradient(to right, rgba(75, 0, 130, 0.8), rgba(0, 0, 0, 0.8));
+            padding: 40px;
+            border-radius: 10px;
+            border: var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #333;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: transparent;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .review-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Global Toast & Modal */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 5px;
+            animation: slideIn 0.3s;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10002;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 2px solid var(--gold);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(75, 0, 130, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Live Winners Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="winners-ticker"></div>
+    </div>
+
+    <!-- Header -->
+    <header
+        style="background: rgba(0,0,0,0.95); padding: 15px 20px; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100;">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; position: relative;">
+
+            <div class="logo">
+                <a href="../index.html"><img src="../assets/images/logo.png" alt="DiamondReels"
+                        style="height: 50px; transition: transform 0.3s;"></a>
+            </div>
+
+            <nav class="desktop-nav">
+                <ul style="list-style: none; gap: 20px; display: flex; align-items: center;">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="top-casinos.html">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html">Slots</a></li>
+                    <li><a href="slot-builder.html">Slot Builder</a></li>
+                    <li><a href="promotions.html">Bonuses</a></li>
+                    <li><a href="vip-club.html">VIP Club</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div id="gem-display"
+                    style="display: none; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                </div>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+
+            <div class="mobile-nav-overlay" id="mobile-menu" style="display: none;">
+                <ul
+                    style="list-style: none; padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="../index.html" onclick="toggleMenu()">Home</a></li>
+                    <li><a href="top-casinos.html" onclick="toggleMenu()">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html" onclick="toggleMenu()">Slots</a></li>
+                    <li><a href="slot-builder.html" onclick="toggleMenu()">Slot Builder</a></li>
+                    <li><a href="promotions.html" onclick="toggleMenu()">Bonuses</a></li>
+                    <li><a href="vip-club.html" onclick="toggleMenu()">VIP Club</a></li>
+                    <li style="border-top: 1px solid #333; padding-top: 10px; margin-top: 10px;">
+                        <a href="about.html" style="font-size: 0.9rem; color: #aaa;" onclick="toggleMenu()">About Us</a>
+                    </li>
+                    <li>
+                        <a href="contact.html" style="font-size: 0.9rem; color: #aaa;"
+                            onclick="toggleMenu()">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 50px 20px;">
+        <div class="review-header">
+            <div
+                style="width: 150px; height: 150px; background: #fff; color:#000; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:bold; overflow:hidden; padding: 10px; flex-shrink: 0;">
+                <img src="../assets/images/royalspin_logo.png" alt="RoyalSpin Logo"
+                    style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div style="flex: 1;">
+                <h1 style="margin-bottom: 10px;">RoyalSpin Casino</h1>
+                <div style="font-size: 1.2rem; margin-bottom: 10px; color: var(--gold);">★★★★★ 9.9/10</div>
+                <p style="color: #aaa;">"The most trusted luxury casino of 2026"</p>
+            </div>
+            <div><button class="btn-gold" style="font-size: 1.2rem;"
+                    onclick="openModal('Claim Offer', 'Redirecting you to RoyalSpin secure login... Good Luck!')">Claim
+                    €1000 Bonus</button></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('overview')">Overview</button>
+            <button class="tab-btn" onclick="openTab('bonuses')">Bonuses</button>
+            <button class="tab-btn" onclick="openTab('payment')">Payment Methods</button>
+        </div>
+
+        <div id="overview" class="tab-content active">
+            <h2 style="margin-bottom: 20px;">Expert Verdict</h2>
+            <p style="line-height: 1.6; margin-bottom: 20px;">RoyalSpin offers an unparalleled gaming experience with
+                over 5,000 slots and a live casino studio. The design is immaculate and withdrawals are processed within
+                minutes.</p>
+            <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                <h3 style="color: var(--diamond-blue); margin-bottom: 15px;">What We Love</h3>
+                <ul style="line-height: 2; color: #ddd;">
+                    <li>✅ Lightning-fast withdrawals (processed in under 5 minutes for e-wallets)</li>
+                    <li>✅ Extensive game library with 5,000+ titles from top providers</li>
+                    <li>✅ Generous welcome package worth up to €1,000 + 200 free spins</li>
+                    <li>✅ 24/7 customer support with average response time under 2 minutes</li>
+                    <li>✅ Mobile-optimized platform with seamless gameplay on all devices</li>
+                    <li>✅ Multiple payment methods including crypto options</li>
+                </ul>
+            </div>
+            <div style="background: rgba(255,0,0,0.1); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,0,0,0.3);">
+                <h3 style="color: #ff6b6b; margin-bottom: 15px;">Things to Consider</h3>
+                <ul style="line-height: 2; color: #ddd;">
+                    <li>⚠️ Wagering requirements are 35x (industry average is 30-40x)</li>
+                    <li>⚠️ Some countries are restricted from accessing the casino</li>
+                    <li>⚠️ Maximum withdrawal limit of €5,000 per day (can be increased for VIP members)</li>
+                </ul>
+            </div>
+            <div style="margin-top: 30px;">
+                <h3 style="margin-bottom: 15px;">Game Selection</h3>
+                <p style="line-height: 1.6; margin-bottom: 15px;">RoyalSpin boasts an impressive collection of over 5,000 games from leading providers including NetEnt, Microgaming, Play'n GO, Pragmatic Play, and Evolution Gaming. The casino features everything from classic slots to modern video slots, table games, live dealer games, and specialty games.</p>
+                <p style="line-height: 1.6;">The live casino section is particularly impressive, with over 200 live dealer tables offering various versions of blackjack, roulette, baccarat, and poker. All games are streamed in HD quality with professional dealers and multiple camera angles for an immersive experience.</p>
+            </div>
+        </div>
+        <div id="bonuses" class="tab-content">
+            <h2>Welcome Package</h2>
+            <div style="background: var(--bg-card); padding: 20px; border: var(--glass-border); margin-top: 20px; margin-bottom: 20px;">
+                <h3 style="color: var(--diamond-blue); margin-bottom: 10px;">1st Deposit: 100% up to €500</h3>
+                <p style="margin-bottom: 10px;">+ 100 Free Spins on "Diamond Heist"</p>
+                <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                    <div>
+                        <div style="color: var(--gold); font-weight: bold; margin-bottom: 5px;">Wagering Requirements</div>
+                        <div style="color: #aaa; font-size: 0.9rem;">35x (Deposit + Bonus)</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--gold); font-weight: bold; margin-bottom: 5px;">Min Deposit</div>
+                        <div style="color: #aaa; font-size: 0.9rem;">€20</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--gold); font-weight: bold; margin-bottom: 5px;">Max Bet</div>
+                        <div style="color: #aaa; font-size: 0.9rem;">€5 per spin</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--gold); font-weight: bold; margin-bottom: 5px;">Validity</div>
+                        <div style="color: #aaa; font-size: 0.9rem;">30 days</div>
+                    </div>
+                </div>
+            </div>
+            <div style="background: var(--bg-card); padding: 20px; border: var(--glass-border); margin-top: 20px;">
+                <h3 style="color: var(--diamond-blue); margin-bottom: 15px;">Additional Bonuses</h3>
+                <div style="margin-bottom: 15px;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">2nd Deposit Bonus</div>
+                    <div style="color: #aaa;">50% up to €300 + 50 Free Spins</div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">3rd Deposit Bonus</div>
+                    <div style="color: #aaa;">25% up to €200 + 50 Free Spins</div>
+                </div>
+                <div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">Weekly Reload Bonus</div>
+                    <div style="color: #aaa;">50% up to €100 every Friday</div>
+                </div>
+            </div>
+        </div>
+        <div id="payment" class="tab-content">
+            <h2>Fast & Secure Payments</h2>
+            <p style="line-height: 1.6; margin-bottom: 20px; color: #aaa;">RoyalSpin supports a wide range of payment methods, ensuring convenient deposits and lightning-fast withdrawals for players worldwide.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; margin-bottom: 30px;">
+                <div style="border: 1px solid #444; padding: 15px; text-align: center; border-radius: 5px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">💳</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">VISA</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">Instant</div>
+                </div>
+                <div style="border: 1px solid #444; padding: 15px; text-align: center; border-radius: 5px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">💳</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">Mastercard</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">Instant</div>
+                </div>
+                <div style="border: 1px solid #444; padding: 15px; text-align: center; border-radius: 5px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📱</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">PayPal</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">Instant</div>
+                </div>
+                <div style="border: 1px solid #444; padding: 15px; text-align: center; border-radius: 5px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">₿</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">Crypto</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">Instant</div>
+                </div>
+                <div style="border: 1px solid #444; padding: 15px; text-align: center; border-radius: 5px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🏦</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">Bank Transfer</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">1-3 days</div>
+                </div>
+                <div style="border: 1px solid #444; padding: 15px; text-align: center; border-radius: 5px; background: rgba(0,0,0,0.3);">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">💸</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">Skrill</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">Instant</div>
+                </div>
+            </div>
+            <div style="background: rgba(0,255,0,0.1); padding: 20px; border-radius: 10px; border: 1px solid rgba(0,255,0,0.3);">
+                <h3 style="color: var(--gold); margin-bottom: 10px;">Withdrawal Times</h3>
+                <ul style="line-height: 2; color: #ddd;">
+                    <li>E-wallets (PayPal, Skrill, Neteller): <span style="color: #0f0;">Under 5 minutes</span></li>
+                    <li>Cryptocurrency: <span style="color: #0f0;">Under 10 minutes</span></li>
+                    <li>Credit/Debit Cards: <span style="color: #ffa500;">1-3 business days</span></li>
+                    <li>Bank Transfer: <span style="color: #ffa500;">1-5 business days</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 40px 20px; border-top: 1px solid #333; margin-top: 50px;">
+        <div class="container" style="text-align: center; color: #666;">
+            <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="responsible-gambling.html">Responsible Gambling</a>
+                <a href="faq.html">FAQ</a>
+                <a href="trust-security.html">Trust & Security</a>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <span style="border: 1px solid #666; padding: 5px 10px; border-radius: 5px; margin: 0 5px;">18+</span>
+                <span style="margin: 0 5px;">Play Responsibly</span>
+                <span style="margin: 0 5px;">Secure SSL</span>
+            </div>
+            <p>&copy; 2026 DiamondReels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Global Modals -->
+    <div id="global-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modal-title" style="margin-bottom: 15px; font-size: 1.5rem;">Title</h3>
+            <p id="modal-content" style="color: #ccc; margin-bottom: 20px;">Content</p>
+            <button class="btn-gold" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        /* --- GLOBAL UTILS --- */
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+        function showToast(message, type = 'info') { const container = document.getElementById('toast-container'); const toast = document.createElement('div'); toast.className = 'toast'; let icon = 'ℹ️'; if (type === 'success') icon = '✅'; if (type === 'win') icon = '💰'; toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`; container.appendChild(toast); setTimeout(() => { toast.style.animation = 'slideIn 0.3s reverse forwards'; setTimeout(() => toast.remove(), 300); }, 3000); }
+        function openModal(title, content) { document.getElementById('modal-title').innerText = title; document.getElementById('modal-content').innerText = content; document.getElementById('global-modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('global-modal').style.display = 'none'; }
+
+        /* --- PAGE SPECIFIC --- */
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        /* --- TICKER LOGIC --- */
+        const winners = [{ name: 'Alex K.', amount: '$5,200', game: 'Starburst' }, { name: 'Sarah M.', amount: '$12,500', game: 'Mega Moolah' }, { name: 'Jonas D.', amount: '$850', game: 'Book of Dead' }, { name: 'Mike R.', amount: '$2,100', game: 'Gonzo\'s Quest' }, { name: 'Elena V.', amount: '$45,000', game: 'Divine Fortune' }, { name: 'Tom H.', amount: '$1,200', game: 'Reactoonz' }];
+        const tickerContainer = document.getElementById('winners-ticker');
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+
+        /* --- GEM SYSTEM --- */
+        document.addEventListener('DOMContentLoaded', () => { initGemSystem(); updateGemDisplay(); });
+        const GEM_TYPES = { DIAMOND: 'diamond', RUBY: 'ruby', AMETHYST: 'amethyst' };
+        function initGemSystem() { if (!localStorage.getItem('userGems')) { localStorage.setItem('userGems', JSON.stringify({ diamond: 0, ruby: 0, amethyst: 0 })); } if (Math.random() > 0.7) awardGem(); }
+        function awardGem() { let gems = JSON.parse(localStorage.getItem('userGems')); const types = Object.values(GEM_TYPES); const randomType = types[Math.floor(Math.random() * types.length)]; gems[randomType]++; localStorage.setItem('userGems', JSON.stringify(gems)); showToast(`You found a hidden ${randomType.toUpperCase()}!`, 'win'); updateGemDisplay(); }
+        function updateGemDisplay() { const gems = JSON.parse(localStorage.getItem('userGems')); const html = `<span title="Diamonds">💎 ${gems.diamond}</span> <span title="Rubies" style="margin-left:10px;">🔴 ${gems.ruby}</span> <span title="Amethysts" style="margin-left:10px;">🟣 ${gems.amethyst}</span>`; const display = document.getElementById('gem-display'); if (display) { display.innerHTML = html; display.style.display = 'block'; } }
+
+        /* CHATBOT */
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatWidget = document.createElement('div'); chatWidget.id = 'ai-chat-widget'; chatWidget.innerHTML = `<div id="chat-bubble" style="display:none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background: rgba(0,0,0,0.9); border: 2px solid var(--gold); border-radius: 10px; z-index: 9999; flex-direction: column;"><div style="background: var(--gold); color: #000; padding: 10px; font-weight: bold; display: flex; justify-content: space-between;"><span>🤖 Assistant</span><span style="cursor: pointer;" onclick="toggleChat()">✖</span></div><div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9rem;"></div><div style="padding: 10px; border-top: 1px solid #333;"><input type="text" id="chat-input" placeholder="Type here..." style="width: 100%; padding: 5px; border-radius: 5px; border: none;"></div></div><button onclick="toggleChat()" style="position: fixed; bottom: 20px; right: 20px; background: var(--gold); border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 10px var(--gold); z-index: 10000; display: flex; align-items: center; justify-content: center;">💬</button>`; document.body.appendChild(chatWidget);
+            const input = document.getElementById('chat-input'); input.addEventListener('keypress', (e) => { if (e.key === 'Enter' && input.value.trim()) { sendMessage(input.value.trim()); input.value = ''; } });
+        });
+        function toggleChat() { const bubble = document.getElementById('chat-bubble'); bubble.style.display = bubble.style.display === 'none' ? 'flex' : 'none'; }
+        function sendMessage(msg) {
+            if (!msg || msg.trim() === '') return;
+            const chatArea = document.getElementById('chat-messages');
+            const userDiv = document.createElement('div'); userDiv.style.textAlign = 'right'; userDiv.style.marginBottom = '5px'; userDiv.style.color = '#fff'; userDiv.innerText = msg; chatArea.appendChild(userDiv);
+            const lowerMsg = msg.toLowerCase();
+            let response = "Ask me about this casino's bonuses, games, payments, or anything else!";
+            if (lowerMsg.includes('bonus') || lowerMsg.includes('promo') || lowerMsg.includes('kod')) {
+                response = "RoyalSpin offers €1,000 + 200 free spins welcome package! Check the Bonuses tab above for full details. Wagering is 35x (deposit + bonus).";
+            } else if (lowerMsg.includes('game') || lowerMsg.includes('oyun') || lowerMsg.includes('slot')) {
+                response = "RoyalSpin has 5,000+ games including slots, table games, and live casino. The live dealer section has 200+ tables with HD streaming!";
+            } else if (lowerMsg.includes('payment') || lowerMsg.includes('ödəniş') || lowerMsg.includes('withdrawal') || lowerMsg.includes('çekim')) {
+                response = "Withdrawals are super fast! E-wallets process in under 5 minutes, crypto in under 10 minutes. Cards take 1-3 days, bank transfers 1-5 days.";
+            } else if (lowerMsg.includes('rating') || lowerMsg.includes('reytinq') || lowerMsg.includes('score')) {
+                response = "RoyalSpin has a 9.9/10 rating from 2,431 player votes! They excel in withdrawal speed, game selection, and customer support.";
+            } else if (lowerMsg.includes('safe') || lowerMsg.includes('təhlükəsiz') || lowerMsg.includes('license')) {
+                response = "RoyalSpin is licensed by PT/IE (Portugal/Ireland). They use SSL encryption and are regularly audited for fairness. Very safe and trustworthy!";
+            } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi') || lowerMsg.includes('merhaba')) {
+                response = "Hello! Interested in RoyalSpin? Ask me about bonuses, games, payments, or anything else about this casino!";
+            }
+            setTimeout(() => {
+                const aiDiv = document.createElement('div'); aiDiv.style.textAlign = 'left'; aiDiv.style.marginBottom = '5px'; aiDiv.style.color = 'var(--gold)';
+                aiDiv.innerText = response;
+                chatArea.appendChild(aiDiv); chatArea.scrollTop = chatArea.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>

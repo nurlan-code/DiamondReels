@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiamondReels | Luxury Casino Comparison</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #4B0082;
+            --deep-violet: #2e0052;
+            --neon-violet: #9b30ff;
+            --gold: #d4af37;
+            --gold-shine: #f7e98e;
+            --diamond-blue: #b9f2ff;
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(30, 0, 50, 0.6);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background: radial-gradient(circle at top center, #1a0033 0%, var(--bg-dark) 100%);
+            color: #fff;
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Utility */
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #b8860b, var(--gold), #b8860b);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
+        }
+
+        /* START NEW HEADER CSS */
+        .desktop-nav {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: block !important;
+            /* Force block on mobile */
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .mobile-nav-overlay {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 5, 20, 0.98);
+            border-bottom: 2px solid var(--gold);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.3s ease-out;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            /* Hidden by default via inline style, toggled by JS */
+        }
+
+        .mobile-nav-overlay.active {
+            display: block !important;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+
+            .desktop-nav {
+                display: block;
+            }
+
+            .mobile-nav-overlay {
+                display: none !important;
+            }
+        }
+
+        /* END NEW HEADER CSS */
+
+        /* 3D Diamond */
+        .diamond-container {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 10s infinite linear;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotateY(0deg);
+            }
+
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .diamond-wrapper {
+            perspective: 1000px;
+            margin: 50px auto;
+            width: 200px;
+            height: 200px;
+        }
+
+        .diamond-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 10s infinite linear;
+        }
+
+        .diamond-face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(185, 242, 255, 0.4);
+            border: 1px solid white;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotateY(0deg) rotateX(20deg);
+            }
+
+            to {
+                transform: rotateY(360deg) rotateX(20deg);
+            }
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+        }
+
+        .ticker {
+            display: flex;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            margin-right: 50px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .ticker-item b {
+            color: var(--gold);
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Global Toast & Modal */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 5px;
+            animation: slideIn 0.3s;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10002;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 2px solid var(--gold);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(75, 0, 130, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Live Winners Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="winners-ticker">
+            <!-- Items injected by JS -->
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header
+        style="background: rgba(0,0,0,0.95); padding: 15px 20px; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100;">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; position: relative;">
+
+            <!-- 1. Logo (Left) -->
+            <div class="logo">
+                <a href="index.html"><img src="assets/images/logo.png" alt="DiamondReels"
+                        style="height: 50px; transition: transform 0.3s;"></a>
+            </div>
+
+            <!-- 2. Desktop Navigation (Center-Right) - Hidden on Mobile -->
+            <nav class="desktop-nav">
+                <ul style="list-style: none; gap: 20px; display: flex; align-items: center;">
+                    <li><a href="index.html" class="gold-text">Home</a></li>
+                    <li><a href="pages/top-casinos.html">Top Casinos</a></li>
+                    <li><a href="pages/slots-gallery.html">Slots</a></li>
+                    <li><a href="pages/slot-builder.html">Slot Builder</a></li>
+                    <li><a href="pages/promotions.html">Bonuses</a></li>
+                    <li><a href="pages/vip-club.html">VIP Club</a></li>
+                </ul>
+            </nav>
+
+            <!-- 3. Header Actions (Far Right) -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <!-- Gem Display -->
+                <div id="gem-display"
+                    style="display: none; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+
+            <!-- 4. Mobile Dropdown Menu (Absolute) -->
+            <div class="mobile-nav-overlay" id="mobile-menu" style="display: none;">
+                <ul
+                    style="list-style: none; padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="index.html" class="gold-text" onclick="toggleMenu()">Home</a></li>
+                    <li><a href="pages/top-casinos.html" onclick="toggleMenu()">Top Casinos</a></li>
+                    <li><a href="pages/slots-gallery.html" onclick="toggleMenu()">Slots</a></li>
+                    <li><a href="pages/slot-builder.html" onclick="toggleMenu()">Slot Builder</a></li>
+                    <li><a href="pages/promotions.html" onclick="toggleMenu()">Bonuses</a></li>
+                    <li><a href="pages/vip-club.html" onclick="toggleMenu()">VIP Club</a></li>
+                    <li style="border-top: 1px solid #333; padding-top: 10px; margin-top: 10px;">
+                        <a href="pages/about.html" style="font-size: 0.9rem; color: #aaa;" onclick="toggleMenu()">About
+                            Us</a>
+                    </li>
+                    <li>
+                        <a href="pages/contact.html" style="font-size: 0.9rem; color: #aaa;"
+                            onclick="toggleMenu()">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="position: relative; text-align: center; padding: 120px 20px; overflow: hidden;">
+        <div
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('assets/images/hero.png') center/cover no-repeat; opacity: 0.4; z-index: -1;">
+        </div>
+
+        <div class="container">
+            <h1 style="font-size: 3.5rem; margin-bottom: 20px; text-shadow: 0 0 20px var(--neon-violet);">Where Luxury
+                Meets Winning</h1>
+
+            <div class="diamond-wrapper">
+                <div class="diamond-3d">
+                    <div class="diamond-face" style="transform: rotateY(0deg) translateZ(50px);"></div>
+                    <div class="diamond-face" style="transform: rotateY(90deg) translateZ(50px);"></div>
+                    <div class="diamond-face" style="transform: rotateY(180deg) translateZ(50px);"></div>
+                    <div class="diamond-face" style="transform: rotateY(270deg) translateZ(50px);"></div>
+                </div>
+            </div>
+
+            <p
+                style="font-size: 1.3rem; color: #eee; margin-bottom: 20px; max-width: 700px; margin-left: auto; margin-right: auto; text-shadow: 0 2px 4px #000;">
+                Compare the world's most elite casinos, build your own slots, and collect rare gems to unlock exclusive
+                bonuses.
+            </p>
+            <p
+                style="font-size: 1.1rem; color: #ccc; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; text-shadow: 0 2px 4px #000; line-height: 1.6;">
+                DiamondReels is your ultimate destination for premium online gaming experiences. We meticulously review and compare the finest casinos worldwide, ensuring you have access to the most trusted platforms with the best bonuses, fastest payouts, and most exciting game selections. Whether you're a casual player or a high roller, our platform provides everything you need to elevate your gaming journey.
+            </p>
+
+            <div class="cta-group">
+                <button class="btn-gold" onclick="window.location.href='pages/slot-builder.html'">Build Your
+                    Slot</button>
+                <button class="btn-gold"
+                    style="background: transparent; border: 2px solid var(--gold); color: var(--gold); margin-left: 20px;"
+                    onclick="window.location.href='pages/top-casinos.html'">Explore Casinos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW CONTENT: Jackpot & Providers -->
+    <div class="container"
+        style="margin-top: -50px; position: relative; z-index: 10; padding: 0 20px; margin-bottom: 50px;">
+        <!-- Progressive Jackpot Bar -->
+        <div
+            style="background: linear-gradient(90deg, #2e0052, #4B0082); padding: 20px; border-radius: 10px; border: 1px solid var(--gold); text-align: center; margin-bottom: 40px; box-shadow: 0 0 20px var(--neon-violet);">
+            <h3 style="color: #fff; font-size: 1rem; margin-bottom: 5px;">🔥 TOTAL PROGRESSIVE JACKPOT 🔥</h3>
+            <div id="jackpot-counter"
+                style="font-family: 'Cinzel', serif; font-size: 2.5rem; color: var(--gold-shine); text-shadow: 0 0 10px var(--gold); font-weight: bold;">
+                $12,450,293.45
+            </div>
+        </div>
+
+        <!-- Provider of the Month -->
+        <h2 style="text-align: center; margin-bottom: 30px;">Provider of the Month</h2>
+        <div
+            style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; justify-content: center; background: rgba(30,30,30,0.5); padding: 40px; border-radius: 15px; border: 1px solid #444;">
+            <div style="flex: 1; min-width: 300px; text-align: center;">
+                <div style="font-size: 4rem; color: var(--gold);">⚡</div>
+                <h3 style="color: #fff; font-size: 2rem; margin: 10px 0;">PRAGMATIC PLAY</h3>
+                <p style="color: #aaa; margin-bottom: 20px;">Known for creating the most immersive and mobile-friendly
+                    slots in the industry. With over 300+ award-winning games, Pragmatic Play continues to dominate the market with innovative mechanics, stunning graphics, and life-changing jackpot opportunities.</p>
+                <a href="pages/slots-gallery.html" class="btn-gold">Play Their Games</a>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <h4 style="color: var(--diamond-blue); margin-bottom: 15px;">Featured Hits</h4>
+                <ul style="list-style: none; line-height: 2; color: #ddd;">
+                    <li>⭐ Sweet Bonanza (96.5% RTP) - 21,100x Max Win</li>
+                    <li>⭐ Gates of Olympus (Max Win 5000x) - Zeus Power Feature</li>
+                    <li>⭐ The Dog House Megaways - 6,750 Ways to Win</li>
+                    <li>⭐ Wolf Gold - Progressive Jackpot Network</li>
+                    <li>⭐ Big Bass Bonanza - Fishing Adventure with Free Spins</li>
+                    <li>⭐ Sugar Rush - Cluster Pays with Tumbling Reels</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Latest News Section -->
+        <div style="margin-top: 60px; margin-bottom: 50px;">
+            <h2 style="text-align: center; margin-bottom: 40px;">Latest Gaming News & Updates</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="background: var(--bg-card); padding: 25px; border: var(--glass-border); border-radius: 10px;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">🎰</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.2rem;">New Slot Releases This Week</h3>
+                    <p style="color: #aaa; line-height: 1.6; margin-bottom: 15px;">Discover the hottest new slot games hitting casinos this week. From high volatility adventures to classic fruit machines, we've got the inside scoop on what's trending.</p>
+                    <a href="pages/slots-gallery.html" style="color: var(--gold); text-decoration: underline;">Explore New Games →</a>
+                </div>
+                <div style="background: var(--bg-card); padding: 25px; border: var(--glass-border); border-radius: 10px;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">💰</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.2rem;">Mega Jackpot Winners Announced</h3>
+                    <p style="color: #aaa; line-height: 1.6; margin-bottom: 15px;">This month, three lucky players have won life-changing jackpots totaling over $15 million. Read their incredible stories and learn their winning strategies.</p>
+                    <a href="pages/top-casinos.html" style="color: var(--gold); text-decoration: underline;">View Winners →</a>
+                </div>
+                <div style="background: var(--bg-card); padding: 25px; border: var(--glass-border); border-radius: 10px;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">🎁</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.2rem;">Exclusive Bonus Codes Available</h3>
+                    <p style="color: #aaa; line-height: 1.6; margin-bottom: 15px;">Limited-time bonus codes for our top-rated casinos. Get up to €2,000 in welcome bonuses plus 200 free spins. Codes expire soon!</p>
+                    <a href="pages/promotions.html" style="color: var(--gold); text-decoration: underline;">Claim Bonuses →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features" style="padding: 80px 20px;">
+        <div class="container"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            <div class="card"
+                onclick="openModal('Builder Info', 'Our custom slot builder allows you to design the volatility, RTP, and theme of your dream slot. Experiment with different reel configurations, symbol combinations, and bonus features to create the perfect gaming experience tailored to your preferences.')"
+                style="background: var(--bg-card); padding: 30px; border: var(--glass-border); border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+                <h3 style="margin-bottom: 15px;">🎰 Custom Slot Builder</h3>
+                <p style="margin-bottom: 15px;">Create your own volatility, select symbols, and test your luck without spending a dime.</p>
+                <p style="font-size: 0.9rem; color: #aaa; line-height: 1.6;">Design unique slot machines with customizable reels, paylines, and bonus rounds. Test different RTP settings and volatility levels to find your perfect match. Save your creations and share them with friends!</p>
+            </div>
+            <div class="card"
+                onclick="openModal('Gem System', 'Collect Diamonds, Rubies, and Amethysts hidden across the site to unlock VIP tiers. Each gem type has unique properties and can be combined in our crafting lab to create powerful bonuses and exclusive rewards.')"
+                style="background: var(--bg-card); padding: 30px; border: var(--glass-border); border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+                <h3 style="margin-bottom: 15px;">💎 Gem Collection</h3>
+                <p style="margin-bottom: 15px;">Earn Diamonds, Rubies, and Amethysts just by exploring. Craft them into mighty bonuses.</p>
+                <p style="font-size: 0.9rem; color: #aaa; line-height: 1.6;">Explore every page to discover hidden gems. Use our advanced crafting system to combine gems and unlock exclusive bonuses, free spins, and VIP tier upgrades. The more you explore, the more rewards you'll find!</p>
+            </div>
+            <div class="card" onclick="window.location.href='pages/top-casinos.html'"
+                style="background: var(--bg-card); padding: 30px; border: var(--glass-border); border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+                <h3 style="margin-bottom: 15px;">📊 Expert Reviews</h3>
+                <p style="margin-bottom: 15px;">Detailed breakdowns of RTP, volatility, and safety for the top 100 online casinos.</p>
+                <p style="font-size: 0.9rem; color: #aaa; line-height: 1.6;">Our team of gaming experts spends hundreds of hours testing each casino. We analyze withdrawal speeds, game fairness, customer support quality, and bonus terms to provide you with the most comprehensive reviews in the industry.</p>
+            </div>
+            <div class="card" onclick="window.location.href='pages/vip-club.html'"
+                style="background: var(--bg-card); padding: 30px; border: var(--glass-border); border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+                <h3 style="margin-bottom: 15px;">👑 VIP Rewards Program</h3>
+                <p style="margin-bottom: 15px;">Unlock exclusive benefits, personalized service, and luxury rewards as you climb the VIP tiers.</p>
+                <p style="font-size: 0.9rem; color: #aaa; line-height: 1.6;">Join our exclusive VIP club and enjoy priority withdrawals, dedicated account managers, birthday bonuses, and access to high-stakes tournaments. Progress through Silver, Gold, and Diamond tiers to unlock increasingly luxurious rewards.</p>
+            </div>
+            <div class="card" onclick="window.location.href='pages/slots-gallery.html'"
+                style="background: var(--bg-card); padding: 30px; border: var(--glass-border); border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+                <h3 style="margin-bottom: 15px;">🎮 Premium Game Library</h3>
+                <p style="margin-bottom: 15px;">Access thousands of premium slot games from the world's top providers.</p>
+                <p style="font-size: 0.9rem; color: #aaa; line-height: 1.6;">Browse our curated collection of over 5,000 slot games from leading providers like NetEnt, Microgaming, Play'n GO, and more. Filter by volatility, RTP, theme, or provider to find your perfect game instantly.</p>
+            </div>
+            <div class="card" onclick="window.location.href='pages/promotions.html'"
+                style="background: var(--bg-card); padding: 30px; border: var(--glass-border); border-radius: 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+                <h3 style="margin-bottom: 15px;">🎁 Exclusive Bonuses</h3>
+                <p style="margin-bottom: 15px;">Claim the best welcome bonuses, free spins, and cashback offers from top casinos.</p>
+                <p style="font-size: 0.9rem; color: #aaa; line-height: 1.6;">We negotiate exclusive bonus deals with our partner casinos. Get access to welcome packages worth up to €5,000, weekly cashback offers, and special promotions available only to DiamondReels members.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 40px 20px; border-top: 1px solid #333; margin-top: 50px;">
+        <div class="container" style="text-align: center; color: #666;">
+            <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <a href="pages/about.html">About Us</a>
+                <a href="pages/contact.html">Contact</a>
+                <a href="pages/responsible-gambling.html">Responsible Gambling</a>
+                <a href="pages/faq.html">FAQ</a>
+                <a href="pages/trust-security.html">Trust & Security</a>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <span style="border: 1px solid #666; padding: 5px 10px; border-radius: 5px; margin: 0 5px;">18+</span>
+                <span style="margin: 0 5px;">Play Responsibly</span>
+                <span style="margin: 0 5px;">Secure SSL</span>
+            </div>
+            <p>&copy; 2026 DiamondReels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Global Modals -->
+    <div id="global-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modal-title" style="margin-bottom: 15px; font-size: 1.5rem;">Title</h3>
+            <p id="modal-content" style="color: #ccc; margin-bottom: 20px;">Content</p>
+            <button class="btn-gold" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        /* --- GLOBAL UTILS --- */
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'win') icon = '💰';
+            toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s reverse forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openModal(title, content) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-content').innerText = content;
+            document.getElementById('global-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('global-modal').style.display = 'none';
+        }
+
+        /* --- TICKER LOGIC --- */
+        const winners = [
+            { name: 'Alex K.', amount: '$5,200', game: 'Starburst' },
+            { name: 'Sarah M.', amount: '$12,500', game: 'Mega Moolah' },
+            { name: 'Jonas D.', amount: '$850', game: 'Book of Dead' },
+            { name: 'Mike R.', amount: '$2,100', game: 'Gonzo\'s Quest' },
+            { name: 'Elena V.', amount: '$45,000', game: 'Divine Fortune' },
+            { name: 'Tom H.', amount: '$1,200', game: 'Reactoonz' }
+        ];
+
+        const tickerContainer = document.getElementById('winners-ticker');
+        winners.forEach(w => {
+            const item = document.createElement('div');
+            item.className = 'ticker-item';
+            item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`;
+            tickerContainer.appendChild(item);
+        });
+        // Duplicate for infinite scroll illusion
+        winners.forEach(w => {
+            const item = document.createElement('div');
+            item.className = 'ticker-item';
+            item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`;
+            tickerContainer.appendChild(item);
+        });
+
+        /* --- GEM SYSTEM --- */
+        document.addEventListener('DOMContentLoaded', () => { initGemSystem(); updateGemDisplay(); });
+        const GEM_TYPES = { DIAMOND: 'diamond', RUBY: 'ruby', AMETHYST: 'amethyst' };
+
+        function initGemSystem() {
+            if (!localStorage.getItem('userGems')) {
+                localStorage.setItem('userGems', JSON.stringify({ diamond: 0, ruby: 0, amethyst: 0 }));
+            }
+            // Random chance to find a gem on page load
+            if (Math.random() > 0.7) awardGem();
+        }
+
+        function awardGem() {
+            let gems = JSON.parse(localStorage.getItem('userGems'));
+            const types = Object.values(GEM_TYPES);
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            gems[randomType]++;
+            localStorage.setItem('userGems', JSON.stringify(gems));
+
+            showToast(`You found a hidden ${randomType.toUpperCase()}!`, 'win');
+            updateGemDisplay();
+        }
+
+        function updateGemDisplay() {
+            const gems = JSON.parse(localStorage.getItem('userGems'));
+            const html = `<span title="Diamonds">💎 ${gems.diamond}</span> <span title="Rubies" style="margin-left:10px;">🔴 ${gems.ruby}</span> <span title="Amethysts" style="margin-left:10px;">🟣 ${gems.amethyst}</span>`;
+
+            const display = document.getElementById('gem-display');
+            if (display) { display.innerHTML = html; display.style.display = 'block'; }
+        }
+
+        /* --- CHATBOT --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatWidget = document.createElement('div'); chatWidget.id = 'ai-chat-widget'; chatWidget.innerHTML = `<div id="chat-bubble" style="display:none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background: rgba(0,0,0,0.9); border: 2px solid var(--gold); border-radius: 10px; z-index: 9999; flex-direction: column;"><div style="background: var(--gold); color: #000; padding: 10px; font-weight: bold; display: flex; justify-content: space-between;"><span>🤖 Diamond Assistant</span><span style="cursor: pointer;" onclick="toggleChat()">✖</span></div><div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9rem;"></div><div style="padding: 10px; border-top: 1px solid #333;"><input type="text" id="chat-input" placeholder="Type here..." style="width: 100%; padding: 5px; border-radius: 5px; border: none;"></div></div><button onclick="toggleChat()" style="position: fixed; bottom: 20px; right: 20px; background: var(--gold); border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 10px var(--gold); z-index: 10000; display: flex; align-items: center; justify-content: center;">💬</button>`; document.body.appendChild(chatWidget);
+            const input = document.getElementById('chat-input'); input.addEventListener('keypress', (e) => { if (e.key === 'Enter' && input.value.trim()) { sendMessage(input.value.trim()); input.value = ''; } });
+        });
+        function toggleChat() { const bubble = document.getElementById('chat-bubble'); bubble.style.display = bubble.style.display === 'none' ? 'flex' : 'none'; }
+        function sendMessage(msg) {
+            if (!msg || msg.trim() === '') return;
+            const chatArea = document.getElementById('chat-messages');
+            const userDiv = document.createElement('div'); userDiv.style.textAlign = 'right'; userDiv.style.marginBottom = '5px'; userDiv.style.color = '#fff'; userDiv.innerText = msg; chatArea.appendChild(userDiv);
+            const lowerMsg = msg.toLowerCase();
+            let response = "How can I help you today? You can ask about bonuses, casinos, slots, gems, or VIP club!";
+            if (lowerMsg.includes('bonus') || lowerMsg.includes('promo') || lowerMsg.includes('kod') || lowerMsg.includes('code')) {
+                response = "Check our Promotions page for exclusive bonus codes! Current offers include welcome packages up to €5,000 and weekly cashback. Use code ROYAL5000 for the best welcome bonus!";
+            } else if (lowerMsg.includes('casino') || lowerMsg.includes('oyun') || lowerMsg.includes('game')) {
+                response = "Our top-rated casino is RoyalSpin with a 9.9/10 rating! They offer €1,000 + 200 free spins and withdrawals in under 5 minutes. Check the Top Casinos page for full reviews!";
+            } else if (lowerMsg.includes('gem') || lowerMsg.includes('taş') || lowerMsg.includes('diamond') || lowerMsg.includes('ruby') || lowerMsg.includes('amethyst')) {
+                response = "Collect gems by exploring different pages! Visit the Gem Lab to craft bonuses. You need 1000 gems for Gold tier and 5000 for Diamond tier. Check your progress in Gem Profile!";
+            } else if (lowerMsg.includes('vip') || lowerMsg.includes('tier')) {
+                response = "Our VIP Club has 3 tiers: Silver (0-999 gems), Gold (1000-4999 gems), and Diamond (5000+ gems). Higher tiers get better bonuses, faster withdrawals, and exclusive rewards!";
+            } else if (lowerMsg.includes('withdrawal') || lowerMsg.includes('çekim') || lowerMsg.includes('para') || lowerMsg.includes('payout')) {
+                response = "Top casinos process e-wallet withdrawals in under 5 minutes! Crypto withdrawals are even faster. Bank transfers take 1-5 business days. Check individual casino reviews for specific times.";
+            } else if (lowerMsg.includes('slot') || lowerMsg.includes('oyun') || lowerMsg.includes('game')) {
+                response = "We have over 5,000 premium slots! Try our Slot Builder to create custom games, or browse the Slots Gallery. Popular games include Sweet Bonanza, Gates of Olympus, and Starburst!";
+            } else if (lowerMsg.includes('jackpot') || lowerMsg.includes('win') || lowerMsg.includes('kazanç')) {
+                response = "Check the live winners ticker at the top! Our progressive jackpot is currently over $12 million and growing. Many players win big every day - you could be next!";
+            } else if (lowerMsg.includes('help') || lowerMsg.includes('yardım') || lowerMsg.includes('support')) {
+                response = "I can help with bonuses, casino recommendations, slot games, gem collection, VIP tiers, and more! What would you like to know?";
+            } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi') || lowerMsg.includes('merhaba') || lowerMsg.includes('salam')) {
+                response = "Hello! Welcome to DiamondReels! How can I assist you today? Ask about bonuses, casinos, slots, or anything else!";
+            }
+            setTimeout(() => {
+                const aiDiv = document.createElement('div'); aiDiv.style.textAlign = 'left'; aiDiv.style.marginBottom = '5px'; aiDiv.style.color = 'var(--gold)';
+                aiDiv.innerText = response;
+                chatArea.appendChild(aiDiv); chatArea.scrollTop = chatArea.scrollHeight;
+            }, 800);
+        }
+        /* --- JACKPOT ANIMATION --- */
+        let jackpotAmount = 12450293.45;
+        setInterval(() => {
+            jackpotAmount += Math.random() * 0.5;
+            document.getElementById('jackpot-counter').innerHTML = '$' + jackpotAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }, 100);
+
+
+
+    </script>
+</body>
+
+</html>

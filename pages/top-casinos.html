@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Casinos | DiamondReels</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #4B0082;
+            --deep-violet: #2e0052;
+            --neon-violet: #9b30ff;
+            --gold: #d4af37;
+            --gold-shine: #f7e98e;
+            --diamond-blue: #b9f2ff;
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(30, 0, 50, 0.6);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background: radial-gradient(circle at top center, #1a0033 0%, var(--bg-dark) 100%);
+            color: #fff;
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #b8860b, var(--gold), #b8860b);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+        }
+
+        .ticker {
+            display: flex;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            margin-right: 50px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .ticker-item b {
+            color: var(--gold);
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* START NEW HEADER CSS */
+        .desktop-nav {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: block !important;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .mobile-nav-overlay {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 5, 20, 0.98);
+            border-bottom: 2px solid var(--gold);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.3s ease-out;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            /* Hidden by default via inline style, toggled by JS */
+        }
+
+        .mobile-nav-overlay.active {
+            display: block !important;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+
+            .desktop-nav {
+                display: block;
+            }
+
+            .mobile-nav-overlay {
+                display: none !important;
+            }
+        }
+
+        /* END NEW HEADER CSS */
+
+        /* Standard Page Specific */
+        .casino-row {
+            display: grid;
+            grid-template-columns: 0.5fr 1fr 2fr 1.5fr 1.5fr;
+            align-items: center;
+            background: var(--bg-card);
+            margin-bottom: 20px;
+            padding: 20px;
+            border: var(--glass-border);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .casino-row:hover {
+            box-shadow: 0 0 20px rgba(75, 0, 130, 0.5);
+            transform: scale(1.01);
+        }
+
+        .rank-circle {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-family: var(--font-heading);
+        }
+
+        .rating-box {
+            text-align: center;
+        }
+
+        .rating-score {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .bonus-info {
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        .bonus-highlight {
+            color: var(--diamond-blue);
+            font-weight: bold;
+        }
+
+        .casino-logo-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        /* Global Toast & Modal */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--gold);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 5px;
+            animation: slideIn 0.3s;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10002;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 2px solid var(--gold);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(75, 0, 130, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .casino-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .rank-circle {
+                margin: 0 auto;
+            }
+
+            .casino-logo-img {
+                margin: 0 auto;
+            }
+
+            .rating-box {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .header-row {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Live Winners Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="winners-ticker"></div>
+    </div>
+
+    <!-- Header -->
+    <header
+        style="background: rgba(0,0,0,0.95); padding: 15px 20px; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100;">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; position: relative;">
+
+            <!-- 1. Logo (Left) -->
+            <div class="logo">
+                <a href="../index.html"><img src="../assets/images/logo.png" alt="DiamondReels"
+                        style="height: 50px; transition: transform 0.3s;"></a>
+            </div>
+
+            <!-- 2. Desktop Navigation (Center-Right) -->
+            <nav class="desktop-nav">
+                <ul style="list-style: none; gap: 20px; display: flex; align-items: center;">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="top-casinos.html" class="gold-text">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html">Slots</a></li>
+                    <li><a href="slot-builder.html">Slot Builder</a></li>
+                    <li><a href="promotions.html">Bonuses</a></li>
+                    <li><a href="vip-club.html">VIP Club</a></li>
+                </ul>
+            </nav>
+
+            <!-- 3. Header Actions (Far Right) -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <!-- Gem Display -->
+                <div id="gem-display"
+                    style="display: none; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+
+            <!-- 4. Mobile Dropdown Menu (Absolute) -->
+            <div class="mobile-nav-overlay" id="mobile-menu" style="display: none;">
+                <ul
+                    style="list-style: none; padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 15px;">
+                    <li><a href="../index.html" onclick="toggleMenu()">Home</a></li>
+                    <li><a href="top-casinos.html" class="gold-text" onclick="toggleMenu()">Top Casinos</a></li>
+                    <li><a href="slots-gallery.html" onclick="toggleMenu()">Slots</a></li>
+                    <li><a href="slot-builder.html" onclick="toggleMenu()">Slot Builder</a></li>
+                    <li><a href="promotions.html" onclick="toggleMenu()">Bonuses</a></li>
+                    <li><a href="vip-club.html" onclick="toggleMenu()">VIP Club</a></li>
+                    <li style="border-top: 1px solid #333; padding-top: 10px; margin-top: 10px;">
+                        <a href="about.html" style="font-size: 0.9rem; color: #aaa;" onclick="toggleMenu()">About Us</a>
+                    </li>
+                    <li>
+                        <a href="contact.html" style="font-size: 0.9rem; color: #aaa;"
+                            onclick="toggleMenu()">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 50px 20px;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+            <h1 style="margin-bottom: 0;">Elite Casino Rankings 2026</h1>
+            <div style="position: relative;">
+                <select id="casino-filter" onchange="filterCasinos()"
+                    style="background: rgba(0,0,0,0.5); color: #fff; border: 1px solid var(--gold); padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: inherit;">
+                    <option value="all">Filter By: All</option>
+                    <option value="rating">Best Rating</option>
+                    <option value="bonus">Highest Bonus</option>
+                    <option value="withdrawal">Fastest Withdrawals</option>
+                    <option value="games">Most Games</option>
+                </select>
+            </div>
+        </div>
+        <p style="text-align: center; color: #aaa; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+            Our expert team has thoroughly tested and reviewed hundreds of online casinos to bring you the absolute best. Each casino on this list has been evaluated based on game selection, bonus fairness, withdrawal speed, customer support quality, security measures, and overall player satisfaction. Rankings are updated monthly to reflect the latest industry standards.
+        </p>
+
+        <div id="casino-list-container">
+
+            <div class="casino-row header-row"
+                style="background: transparent; border: none; font-weight: bold; color: var(--gold); text-transform: uppercase; font-size: 0.8rem;">
+                <div>Rank</div>
+                <div>Casino</div>
+                <div>Welcome Bonus</div>
+                <div>Rating</div>
+                <div>Action</div>
+            </div>
+
+            <div class="casino-row">
+                <div class="rank-circle">1</div>
+                <div style="display: flex; align-items: center; gap: 15px; flex-direction: column;">
+                    <img src="../assets/images/royalspin_logo.png" class="casino-logo-img" alt="RoyalSpin">
+                    <div style="text-align:center;">
+                        <div style="font-weight: bold; font-size: 1.2rem;">RoyalSpin</div>
+                        <span style="font-size:0.8rem; color:#aaa; display:block;">Licensed: PT/IE</span>
+                        <span style="font-size:0.75rem; color:#666; display:block; margin-top: 5px;">Est. 2018 • 5,000+ Games</span>
+                    </div>
+                </div>
+                <div class="bonus-info">
+                    <div class="bonus-highlight">€1000 + 200 Free Spins</div>
+                    <div style="margin-top: 5px;">Terms: 35x Wagering</div>
+                    <div style="font-size: 0.85rem; color: #888; margin-top: 5px;">Min Deposit: €20</div>
+                </div>
+                <div class="rating-box">
+                    <div class="rating-score">9.9</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">2,431 Votes</div>
+                    <div style="font-size: 0.75rem; color: #0f0; margin-top: 5px;">Withdrawal: < 5 min</div>
+                </div>
+                <div style="text-align: center;"><button class="btn-gold"
+                        onclick="window.location.href='casino-review.html'">Full Review</button></div>
+            </div>
+
+            <div class="casino-row">
+                <div class="rank-circle" style="background: silver;">2</div>
+                <div style="display: flex; align-items: center; gap: 15px; flex-direction: column;">
+                    <img src="../assets/images/velvetbet_logo.png" class="casino-logo-img" alt="VelvetBet">
+                    <div style="text-align:center;">
+                        <div style="font-weight: bold; font-size: 1.2rem;">VelvetBet</div>
+                        <span style="font-size:0.8rem; color:#aaa; display:block;">Licensed: UKGC</span>
+                        <span style="font-size:0.75rem; color:#666; display:block; margin-top: 5px;">Est. 2016 • 4,500+ Games</span>
+                    </div>
+                </div>
+                <div class="bonus-info">
+                    <div class="bonus-highlight">300% up to €2000</div>
+                    <div style="margin-top: 5px;">Terms: 40x Wagering</div>
+                    <div style="font-size: 0.85rem; color: #888; margin-top: 5px;">Min Deposit: €25</div>
+                </div>
+                <div class="rating-box">
+                    <div class="rating-score">9.8</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">1,890 Votes</div>
+                    <div style="font-size: 0.75rem; color: #0f0; margin-top: 5px;">Withdrawal: < 10 min</div>
+                </div>
+                <div style="text-align: center;"><button class="btn-gold"
+                        onclick="openModal('Claim Bonus', 'Redirecting you to VelvetBet secure login to claim your 300% bonus...')">Get
+                        Bonus</button></div>
+            </div>
+            <div class="casino-row">
+                <div class="rank-circle" style="background: #cd7f32;">3</div>
+                <div style="display: flex; align-items: center; gap: 15px; flex-direction: column;">
+                    <div style="width: 80px; height: 80px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #000;">🎰</div>
+                    <div style="text-align:center;">
+                        <div style="font-weight: bold; font-size: 1.2rem;">LuxuryCasino</div>
+                        <span style="font-size:0.8rem; color:#aaa; display:block;">Licensed: MGA</span>
+                        <span style="font-size:0.75rem; color:#666; display:block; margin-top: 5px;">Est. 2019 • 6,000+ Games</span>
+                    </div>
+                </div>
+                <div class="bonus-info">
+                    <div class="bonus-highlight">€500 + 150 Free Spins</div>
+                    <div style="margin-top: 5px;">Terms: 30x Wagering</div>
+                    <div style="font-size: 0.85rem; color: #888; margin-top: 5px;">Min Deposit: €15</div>
+                </div>
+                <div class="rating-box">
+                    <div class="rating-score">9.7</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">1,542 Votes</div>
+                    <div style="font-size: 0.75rem; color: #0f0; margin-top: 5px;">Withdrawal: < 15 min</div>
+                </div>
+                <div style="text-align: center;"><button class="btn-gold"
+                        onclick="openModal('LuxuryCasino', 'Redirecting to LuxuryCasino...')">Get Bonus</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #000; padding: 40px 20px; border-top: 1px solid #333; margin-top: 50px;">
+        <div class="container" style="text-align: center; color: #666;">
+            <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="responsible-gambling.html">Responsible Gambling</a>
+                <a href="faq.html">FAQ</a>
+                <a href="trust-security.html">Trust & Security</a>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <span style="border: 1px solid #666; padding: 5px 10px; border-radius: 5px; margin: 0 5px;">18+</span>
+                <span style="margin: 0 5px;">Play Responsibly</span>
+                <span style="margin: 0 5px;">Secure SSL</span>
+            </div>
+            <p>&copy; 2026 DiamondReels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Global Modals -->
+    <div id="global-modal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modal-title" style="margin-bottom: 15px; font-size: 1.5rem;">Title</h3>
+            <p id="modal-content" style="color: #ccc; margin-bottom: 20px;">Content</p>
+            <button class="btn-gold" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        /* --- FILTER FUNCTIONALITY --- */
+        function filterCasinos() {
+            const filter = document.getElementById('casino-filter').value;
+            showToast('Filtering by ' + filter + '...', 'info');
+            // Visual simulation of shuffle
+            const container = document.getElementById('casino-list-container');
+            container.style.opacity = '0.5';
+            setTimeout(() => { container.style.opacity = '1'; }, 500);
+        }
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'win') icon = '💰';
+            toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.animation = 'slideIn 0.3s reverse forwards'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+        function openModal(title, content) { document.getElementById('modal-title').innerText = title; document.getElementById('modal-content').innerText = content; document.getElementById('global-modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('global-modal').style.display = 'none'; }
+
+        /* --- TICKER LOGIC --- */
+        const winners = [{ name: 'Alex K.', amount: '$5,200', game: 'Starburst' }, { name: 'Sarah M.', amount: '$12,500', game: 'Mega Moolah' }, { name: 'Jonas D.', amount: '$850', game: 'Book of Dead' }, { name: 'Mike R.', amount: '$2,100', game: 'Gonzo\'s Quest' }, { name: 'Elena V.', amount: '$45,000', game: 'Divine Fortune' }, { name: 'Tom H.', amount: '$1,200', game: 'Reactoonz' }];
+        const tickerContainer = document.getElementById('winners-ticker');
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+        winners.forEach(w => { const item = document.createElement('div'); item.className = 'ticker-item'; item.innerHTML = `🏆 <b>${w.name}</b> just won <b style="color: var(--diamond-blue);">${w.amount}</b> on ${w.game}`; tickerContainer.appendChild(item); });
+
+        /* --- GEM SYSTEM --- */
+        document.addEventListener('DOMContentLoaded', () => { initGemSystem(); updateGemDisplay(); });
+        const GEM_TYPES = { DIAMOND: 'diamond', RUBY: 'ruby', AMETHYST: 'amethyst' };
+        function initGemSystem() { if (!localStorage.getItem('userGems')) { localStorage.setItem('userGems', JSON.stringify({ diamond: 0, ruby: 0, amethyst: 0 })); } if (Math.random() > 0.7) awardGem(); }
+        function awardGem() { let gems = JSON.parse(localStorage.getItem('userGems')); const types = Object.values(GEM_TYPES); const randomType = types[Math.floor(Math.random() * types.length)]; gems[randomType]++; localStorage.setItem('userGems', JSON.stringify(gems)); showToast(`You found a hidden ${randomType.toUpperCase()}!`, 'win'); updateGemDisplay(); }
+        function updateGemDisplay() { const gems = JSON.parse(localStorage.getItem('userGems')); const html = `<span title="Diamonds">💎 ${gems.diamond}</span> <span title="Rubies" style="margin-left:10px;">🔴 ${gems.ruby}</span> <span title="Amethysts" style="margin-left:10px;">🟣 ${gems.amethyst}</span>`; const display = document.getElementById('gem-display'); if (display) { display.innerHTML = html; display.style.display = 'block'; } }
+
+        /* CHATBOT */
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatWidget = document.createElement('div'); chatWidget.id = 'ai-chat-widget'; chatWidget.innerHTML = `<div id="chat-bubble" style="display:none; position: fixed; bottom: 80px; right: 20px; width: 300px; height: 400px; background: rgba(0,0,0,0.9); border: 2px solid var(--gold); border-radius: 10px; z-index: 9999; flex-direction: column;"><div style="background: var(--gold); color: #000; padding: 10px; font-weight: bold; display: flex; justify-content: space-between;"><span>🤖 Assistant</span><span style="cursor: pointer;" onclick="toggleChat()">✖</span></div><div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9rem;"></div><div style="padding: 10px; border-top: 1px solid #333;"><input type="text" id="chat-input" placeholder="Type here..." style="width: 100%; padding: 5px; border-radius: 5px; border: none;"></div></div><button onclick="toggleChat()" style="position: fixed; bottom: 20px; right: 20px; background: var(--gold); border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 10px var(--gold); z-index: 10000; display: flex; align-items: center; justify-content: center;">💬</button>`; document.body.appendChild(chatWidget);
+            const input = document.getElementById('chat-input'); input.addEventListener('keypress', (e) => { if (e.key === 'Enter' && input.value.trim()) { sendMessage(input.value.trim()); input.value = ''; } });
+        });
+        function toggleChat() { const bubble = document.getElementById('chat-bubble'); bubble.style.display = bubble.style.display === 'none' ? 'flex' : 'none'; }
+        function sendMessage(msg) {
+            if (!msg || msg.trim() === '') return;
+            const chatArea = document.getElementById('chat-messages');
+            const userDiv = document.createElement('div'); userDiv.style.textAlign = 'right'; userDiv.style.marginBottom = '5px'; userDiv.style.color = '#fff'; userDiv.innerText = msg; chatArea.appendChild(userDiv);
+            const lowerMsg = msg.toLowerCase();
+            let response = "Ask me about any casino! I can help with ratings, bonuses, withdrawal times, and more!";
+            if (lowerMsg.includes('royalspin') || lowerMsg.includes('royal')) {
+                response = "RoyalSpin is #1 with 9.9/10 rating! Offers €1,000 + 200 free spins, withdrawals in under 5 minutes, and 5,000+ games. Highly recommended!";
+            } else if (lowerMsg.includes('velvetbet') || lowerMsg.includes('velvet')) {
+                response = "VelvetBet is #2 with 9.8/10! Great 300% welcome bonus up to €2,000, fast withdrawals, and excellent customer support. UKGC licensed!";
+            } else if (lowerMsg.includes('best') || lowerMsg.includes('ən yaxşı') || lowerMsg.includes('top')) {
+                response = "RoyalSpin is our top pick (9.9/10)! But all casinos here are excellent. Use filters to find casinos by rating, bonus size, or withdrawal speed!";
+            } else if (lowerMsg.includes('withdrawal') || lowerMsg.includes('çekim') || lowerMsg.includes('payout')) {
+                response = "Fastest withdrawals: E-wallets (under 5 min), Crypto (under 10 min). Cards take 1-3 days. Check individual reviews for exact times!";
+            } else if (lowerMsg.includes('bonus') || lowerMsg.includes('promo')) {
+                response = "Best welcome bonus: RoyalSpin (€1,000 + 200 FS) and VelvetBet (300% up to €2,000). Check each casino's review for full bonus details!";
+            } else if (lowerMsg.includes('safe') || lowerMsg.includes('təhlükəsiz') || lowerMsg.includes('license')) {
+                response = "All featured casinos are fully licensed and secure! We verify licenses, SSL encryption, and fair gaming before featuring any casino.";
+            } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi') || lowerMsg.includes('merhaba')) {
+                response = "Hello! Check out our top casino rankings above! Ask me about any casino for details!";
+            }
+            setTimeout(() => {
+                const aiDiv = document.createElement('div'); aiDiv.style.textAlign = 'left'; aiDiv.style.marginBottom = '5px'; aiDiv.style.color = 'var(--gold)';
+                aiDiv.innerText = response;
+                chatArea.appendChild(aiDiv); chatArea.scrollTop = chatArea.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>
